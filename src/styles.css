@@ -1,0 +1,57 @@
+/* styles.css — дополнительные стили для Tauri-оболочки */
+/* Основные стили вынесены в index.html для удобства разработки */
+
+/* Hover-эффект для иконок (Tauri + vanilla JS шаблон) */
+.logo.vanilla:hover {
+  filter: drop-shadow(0 0 2em #ffe21c);
+}
+.logo.tauri:hover {
+  filter: drop-shadow(0 0 2em #24c8db);
+}
+
+/* Убираем системное выделение текста в Tauri-приложении */
+* {
+  -webkit-user-select: none;
+  user-select: auto;
+}
+/* Разрешаем выделение только в инпутах и текстовых полях */
+input, textarea, [contenteditable] {
+  -webkit-user-select: text;
+  user-select: text;
+}
+
+/* Убираем контекстное меню браузера для draggable-элементов */
+img {
+  -webkit-user-drag: none;
+  user-drag: none;
+}
+
+/* Tauri: нет нативного скроллбара — делаем кастомный тоньше */
+::-webkit-scrollbar { width: 4px; height: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #CCC8BE; border-radius: 10px; }
+::-webkit-scrollbar-thumb:hover { background: #9E9B94; }
+
+/* Кнопка фильтров на карте */
+.btn-map-filter {
+  position: absolute;
+  top: 12px;
+  right: 120px; /* чтобы не перекрывать легенду */
+  z-index: 1000;
+  padding: 7px 14px;
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  border-radius: var(--radius);
+  font-family: var(--font);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s;
+  white-space: nowrap;
+  box-shadow: var(--shadow);
+}
+.btn-map-filter:hover {
+  background: var(--accent-hover);
+}
+
